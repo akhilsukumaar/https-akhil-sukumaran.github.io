@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akhil Sukumaran — Full Stack Engineer</title>
+<meta name="description" content="Akhil Sukumaran — Senior Full Stack Engineer, Co-Founder at Pico Minds. Palakkad, India.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0A0A0A;
+    --paper:#FFFFFF;
+    --red:#E7301F;
+    --blue:#1B4FE0;
+    --yellow:#F6C81A;
+    --line:4px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:.001ms !important; transition-duration:.001ms !important;}
+  }
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  .display{
+    font-family:'Anton', sans-serif;
+    font-weight:400;
+    text-transform:uppercase;
+    line-height:0.86;
+    letter-spacing:-0.01em;
+  }
+  .mono{font-family:'Space Mono', monospace;}
+  a{color:inherit; text-decoration:none;}
+  ::selection{background:var(--ink); color:var(--paper);}
+  img{max-width:100%; display:block;}
+
+  /* ============ FLOATING CORNER MARK ============ */
+  .mark{
+    position:fixed;
+    top:22px;
+    left:22px;
+    z-index:60;
+    font-family:'Anton', sans-serif;
+    font-size:22px;
+    background:var(--ink);
+    color:var(--paper);
+    width:44px;
+    height:44px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:50%;
+  }
+
+  /* ============ SIDE INDEX (desktop only) ============ */
+  .index-rail{
+    position:fixed;
+    right:26px;
+    top:50%;
+    transform:translateY(-50%);
+    z-index:60;
+    display:flex;
+    flex-direction:column;
+    gap:22px;
+  }
+  .index-rail a{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:'Space Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.04em;
+    color:var(--ink);
+    opacity:0.45;
+    transition:opacity .2s;
+  }
+  .index-rail a:hover, .index-rail a:focus-visible{opacity:1;}
+  .index-rail .rdot{width:7px; height:7px; border-radius:50%; border:1.5px solid var(--ink); flex-shrink:0;}
+  .index-rail a .rlabel{writing-mode:vertical-rl; transform:rotate(180deg);}
+  @media (max-width:900px){ .index-rail{display:none;} }
+
+  .wrap{max-width:1280px; margin:0 auto; padding:0 24px;}
+
+  /* ============ HERO / MONDRIAN GRID ============ */
+  .hero{padding-top:0;}
+  .grid-art{
+    display:grid;
+    background:var(--ink);
+    gap:var(--line);
+    grid-template-columns:1.3fr 0.85fr 1fr 1fr;
+    grid-template-rows:minmax(180px,32vh) minmax(120px,20vh) minmax(160px,26vh);
+    grid-template-areas:
+      "name name name meta"
+      "name name name works"
+      "practice deco chrono corr";
+    min-height:100vh;
+  }
+  .cell{
+    padding:28px 30px;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    position:relative;
+    overflow:hidden;
+  }
+  .c-name{grid-area:name; background:var(--paper); justify-content:center;}
+  .c-meta{grid-area:meta; background:var(--paper); justify-content:flex-start; border-bottom: var(--line) solid var(--ink);}
+  .c-works{grid-area:works; background:var(--red); color:var(--paper);}
+  .c-practice{grid-area:practice; background:var(--yellow); color:var(--ink);}
+  .c-deco{grid-area:deco; background:var(--blue);}
+  .c-chrono{grid-area:chrono; background:var(--ink); color:var(--paper);}
+  .c-corr{grid-area:corr; background:var(--paper); color:var(--ink);}
+
+  .cell.navcell{transition:transform .25s ease, filter .25s ease; cursor:pointer;}
+  .cell.navcell:hover, .cell.navcell:focus-visible{transform:scale(0.97); filter:brightness(1.06);}
+
+  .eyebrow-name{
+    font-family:'Space Mono', monospace;
+    font-size:11.5px;
+    letter-spacing:0.1em;
+    opacity:0.6;
+    margin-bottom:10px;
+  }
+  .name-title{font-size:clamp(38px, 6.4vw, 92px);}
+  .name-sub{
+    font-family:'Inter', sans-serif;
+    font-size:14px;
+    max-width:34ch;
+    margin-top:14px;
+    color:#333;
+  }
+  .name-sub b{color:var(--ink);}
+
+  .meta-list{font-family:'Space Mono', monospace; font-size:11px; line-height:1.9;}
+  .meta-list .k{opacity:0.5; margin-right:6px;}
+
+  .navlabel{font-size:clamp(20px, 3vw, 30px); line-height:0.95;}
+  .navsub{font-family:'Space Mono', monospace; font-size:10.5px; letter-spacing:0.06em; text-transform:uppercase; opacity:0.75; margin-top:8px;}
+
+  .c-deco{align-items:center; justify-content:center;}
+  .deco-circle{
+    width:min(70px, 40%);
+    aspect-ratio:1;
+    border-radius:50%;
+    background:var(--ink);
+  }
+
+  @media (max-width:900px){
+    .grid-art{
+      grid-template-columns:1fr;
+      grid-template-areas:
+        "name"
+        "meta"
+        "works"
+        "practice"
+        "deco"
+        "chrono"
+        "corr";
+      grid-template-rows:none;
+      min-height:0;
+    }
+    .cell{min-height:150px; padding:24px 22px;}
+    .c-name{min-height:260px;}
+    .c-deco{min-height:100px;}
+  }
+
+  /* ============ SECTIONS ============ */
+  section.fig{padding:120px 0; border-bottom:var(--line) solid var(--ink);}
+  section.fig:last-of-type{border-bottom:none;}
+  .fig-head{display:flex; align-items:flex-end; justify-content:space-between; gap:20px; margin-bottom:64px; flex-wrap:wrap;}
+  .fig-num{font-family:'Space Mono', monospace; font-size:13px; letter-spacing:0.08em;}
+  .fig-num span{background:var(--ink); color:var(--paper); padding:3px 8px; margin-right:10px;}
+  .fig-title{font-size:clamp(40px, 7vw, 100px);}
+
+  /* PRACTICE */
+  .medium-row{border-top:2px solid var(--ink); padding:26px 0; display:grid; grid-template-columns:160px 1fr; gap:24px;}
+  .medium-row:last-child{border-bottom:2px solid var(--ink);}
+  .medium-tag{font-family:'Space Mono', monospace; font-size:12px; letter-spacing:0.05em; padding-top:4px;}
+  .medium-tag .n{color:var(--red); margin-right:8px;}
+  .medium-items{font-size:19px; line-height:1.7;}
+  .medium-items b{font-weight:600;}
+  @media (max-width:700px){ .medium-row{grid-template-columns:1fr; gap:10px;} }
+
+  /* WORKS */
+  .work{border-top:2px solid var(--ink); padding:44px 0; display:grid; grid-template-columns:140px 1fr; gap:32px; align-items:start;}
+  .work:last-child{border-bottom:2px solid var(--ink);}
+  .work-num{font-family:'Anton', sans-serif; font-size:56px; opacity:0.9;}
+  .work-title{font-size:clamp(26px,3.4vw,40px); margin-bottom:12px;}
+  .work-desc{max-width:70ch; color:#222; font-size:16px; margin-bottom:16px;}
+  .work-materials{font-family:'Space Mono', monospace; font-size:11.5px; letter-spacing:0.03em; color:#444;}
+  .work-materials .k{color:var(--red); margin-right:6px;}
+  .work-status{display:inline-block; font-family:'Space Mono',monospace; font-size:10.5px; letter-spacing:0.08em; border:1.5px solid var(--ink); padding:3px 9px; margin-bottom:14px;}
+  @media (max-width:700px){ .work{grid-template-columns:1fr; gap:12px;} .work-num{font-size:38px;} }
+
+  /* CHRONOLOGY */
+  .chrono-row{border-top:2px solid var(--ink); padding:30px 0; display:grid; grid-template-columns:220px 1fr; gap:28px;}
+  .chrono-row:last-child{border-bottom:2px solid var(--ink);}
+  .chrono-date{font-family:'Space Mono', monospace; font-size:12px; letter-spacing:0.04em; padding-top:6px;}
+  .chrono-role{font-size:24px; font-weight:600; font-family:'Inter',sans-serif;}
+  .chrono-co{font-family:'Space Mono', monospace; font-size:12px; color:var(--red); margin-top:4px;}
+  .chrono-desc{margin-top:14px; color:#222; font-size:15px; max-width:70ch;}
+  .chrono-desc li{margin-bottom:6px;}
+  @media (max-width:700px){ .chrono-row{grid-template-columns:1fr; gap:8px;} }
+
+  /* CORRESPONDENCE */
+  #correspondence{background:var(--ink); color:var(--paper); border-bottom:none;}
+  .corr-inner{text-align:center;}
+  .corr-title{font-size:clamp(40px,9vw,120px); margin-bottom:36px;}
+  .corr-email{
+    display:inline-block;
+    font-family:'Space Mono', monospace;
+    font-size:clamp(16px,2.4vw,22px);
+    border-bottom:2px solid var(--paper);
+    padding-bottom:6px;
+    margin-bottom:44px;
+    transition:color .2s, border-color .2s;
+  }
+  .corr-email:hover{color:var(--yellow); border-color:var(--yellow);}
+  .corr-links{display:flex; justify-content:center; gap:28px; flex-wrap:wrap;}
+  .corr-links a{
+    font-family:'Space Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    opacity:0.75;
+    border-bottom:1px solid transparent;
+    padding-bottom:2px;
+    transition:opacity .2s, border-color .2s;
+  }
+  .corr-links a:hover{opacity:1; border-color:var(--paper);}
+  .corr-swatches{display:flex; justify-content:center; gap:10px; margin-top:56px;}
+  .corr-swatches span{width:14px; height:14px; border-radius:50%;}
+
+  footer{padding:26px 0; }
+  .footwrap{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;}
+  .footnote{font-family:'Space Mono', monospace; font-size:11px; opacity:0.55;}
+
+  [data-reveal]{opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease;}
+  [data-reveal].in{opacity:1; transform:translateY(0);}
+
+  a:focus-visible, .navcell:focus-visible{outline:3px solid var(--blue); outline-offset:2px;}
+</style>
+</head>
+<body>
+
+<a class="mark" href="#top" aria-label="Back to top">AS</a>
+
+<nav class="index-rail" aria-label="Section index">
+  <a href="#practice"><span class="rdot" style="background:var(--yellow)"></span><span class="rlabel">Fig.01 Practice</span></a>
+  <a href="#works"><span class="rdot" style="background:var(--red)"></span><span class="rlabel">Fig.02 Works</span></a>
+  <a href="#chronology"><span class="rdot" style="background:var(--ink)"></span><span class="rlabel">Fig.03 Chronology</span></a>
+  <a href="#correspondence"><span class="rdot" style="background:var(--blue)"></span><span class="rlabel">Fig.04 Correspondence</span></a>
+</nav>
+
+<main id="top">
+
+  <!-- HERO / MONDRIAN GRID -->
+  <section class="hero">
+    <div class="grid-art">
+      <div class="cell c-name">
+        <div class="eyebrow-name">Palakkad, Kerala, India</div>
+        <h1 class="display name-title">Akhil<br>Sukumaran</h1>
+        <p class="name-sub"><b>Senior Full Stack Engineer</b> — Co-Founder, Pico Minds. Building the whole product, interface to database.</p>
+      </div>
+
+      <div class="cell c-meta">
+        <div class="meta-list">
+          <div><span class="k">EXHIBIT</span>001</div>
+          <div><span class="k">MEDIUM</span>React · TS · Node · Go</div>
+          <div><span class="k">SINCE</span>2021</div>
+          <div><span class="k">STATUS</span>Open to work</div>
+        </div>
+      </div>
+
+      <a class="cell navcell c-works" href="#works">
+        <div class="navlabel display">Works</div>
+        <div class="navsub">selected projects</div>
+      </a>
+
+      <a class="cell navcell c-practice" href="#practice">
+        <div class="navlabel display">Practice</div>
+        <div class="navsub">skills &amp; tools</div>
+      </a>
+
+      <div class="cell c-deco" aria-hidden="true">
+        <div class="deco-circle"></div>
+      </div>
+
+      <a class="cell navcell c-chrono" href="#chronology">
+        <div class="navlabel display">Chronology</div>
+        <div class="navsub">experience</div>
+      </a>
+
+      <a class="cell navcell c-corr" href="#correspondence">
+        <div class="navlabel display">Talk</div>
+        <div class="navsub">correspondence</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- FIG 01 — PRACTICE -->
+  <section class="fig" id="practice">
+    <div class="wrap">
+      <div class="fig-head" data-reveal>
+        <div>
+          <div class="fig-num"><span>FIG. 01</span>Materials &amp; methods</div>
+          <h2 class="display fig-title">Practice</h2>
+        </div>
+      </div>
+
+      <div data-reveal>
+        <div class="medium-row">
+          <div class="medium-tag"><span class="n">A</span>Frontend</div>
+          <div class="medium-items">React.js, TypeScript, Next.js, Redux Toolkit, Tailwind CSS, Ant Design, Material UI, Framer Motion, HTML5/CSS3</div>
+        </div>
+        <div class="medium-row">
+          <div class="medium-tag"><span class="n">B</span>Mobile</div>
+          <div class="medium-items">React Native — shipped to the App Store and Google Play</div>
+        </div>
+        <div class="medium-row">
+          <div class="medium-tag"><span class="n">C</span>Backend</div>
+          <div class="medium-items">Node.js, Go, NestJS, ASP.NET Core, REST API design, JWT, WebSocket</div>
+        </div>
+        <div class="medium-row">
+          <div class="medium-tag"><span class="n">D</span>Infra</div>
+          <div class="medium-items">PostgreSQL, MySQL, Docker, Kubernetes, Git, CI/CD</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FIG 02 — WORKS -->
+  <section class="fig" id="works">
+    <div class="wrap">
+      <div class="fig-head" data-reveal>
+        <div>
+          <div class="fig-num"><span>FIG. 02</span>Selected works</div>
+          <h2 class="display fig-title">Works</h2>
+        </div>
+      </div>
+
+      <div data-reveal>
+        <div class="work">
+          <div class="work-num">I</div>
+          <div>
+            <div class="work-status">LIVE — WEB &amp; MOBILE</div>
+            <h3 class="work-title">SoccerQ</h3>
+            <p class="work-desc">A real-time tournament tracker: a PWA and a cross-platform React Native app on the App Store and Google Play, with WebSocket-driven dashboards for instant score feeds.</p>
+            <div class="work-materials"><span class="k">MATERIALS</span>React Native, NestJS, PostgreSQL, WebSocket, JWT, Docker</div>
+          </div>
+        </div>
+        <div class="work">
+          <div class="work-num">II</div>
+          <div>
+            <div class="work-status">LIVE — ENTERPRISE</div>
+            <h3 class="work-title">SmartDocs</h3>
+            <p class="work-desc">A document management system for financial files, invoices, and contracts. A modular Material UI library lifted team velocity by 30%.</p>
+            <div class="work-materials"><span class="k">MATERIALS</span>React, Redux Toolkit, Material UI, PostgreSQL, Docker</div>
+          </div>
+        </div>
+        <div class="work">
+          <div class="work-num">III</div>
+          <div>
+            <div class="work-status">LIVE — SAAS</div>
+            <h3 class="work-title">ProjectFlow</h3>
+            <p class="work-desc">An agile project coordination tool on a Backend-for-Frontend architecture, handling multi-tenant workspaces, RBAC, and Kanban flows.</p>
+            <div class="work-materials"><span class="k">MATERIALS</span>React.js, NestJS, PostgreSQL, TypeScript</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FIG 03 — CHRONOLOGY -->
+  <section class="fig" id="chronology">
+    <div class="wrap">
+      <div class="fig-head" data-reveal>
+        <div>
+          <div class="fig-num"><span>FIG. 03</span>Timeline</div>
+          <h2 class="display fig-title">Chronology</h2>
+        </div>
+      </div>
+
+      <div data-reveal>
+        <div class="chrono-row">
+          <div class="chrono-date">OCT 2021 — PRESENT</div>
+          <div>
+            <div class="chrono-role">Senior Full Stack Engineer</div>
+            <div class="chrono-co">QBURST</div>
+            <ul class="chrono-desc">
+              <li>Architect end-to-end features across multi-tenant enterprise web ecosystems using React, TypeScript, and containerized microservices.</li>
+              <li>Lead legacy-to-TypeScript migrations and design secure, versioned REST APIs with server-side caching and web workers.</li>
+              <li>Run peer code reviews and mentor junior engineers, raising sprint delivery velocity.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="chrono-row">
+          <div class="chrono-date">MAY 2025 — PRESENT</div>
+          <div>
+            <div class="chrono-role">Co-Founder</div>
+            <div class="chrono-co">PICO MINDS</div>
+            <ul class="chrono-desc">
+              <li>Building Pico Minds alongside client engineering work — product, design and engineering under one roof.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="chrono-row">
+          <div class="chrono-date">SEP 2020 — OCT 2021</div>
+          <div>
+            <div class="chrono-role">Digital Associate</div>
+            <div class="chrono-co">AMAZON WEB SERVICES</div>
+            <ul class="chrono-desc">
+              <li>Maintained content quality on high-visibility platforms through rigorous data processing and media asset editing.</li>
+              <li>Worked cross-timezone in a remote-first team to meet strict reliability benchmarks.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FIG 04 — CORRESPONDENCE -->
+  <section class="fig" id="correspondence">
+    <div class="wrap corr-inner" data-reveal>
+      <div class="fig-num" style="justify-content:center; display:flex;"><span>FIG. 04</span>Get in touch</div>
+      <h2 class="display corr-title">Let's<br>talk.</h2>
+      <a class="corr-email" href="mailto:akhilsukumaran001@gmail.com">akhilsukumaran001@gmail.com</a>
+      <div class="corr-links">
+        <a href="tel:+918075698249">+91 80756 98249</a>
+        <a href="https://github.com/sukumaran001" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/akhil-sukumaran001/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://picominds.vercel.app/" target="_blank" rel="noopener">Pico Minds</a>
+      </div>
+      <div class="corr-swatches" aria-hidden="true">
+        <span style="background:var(--red)"></span>
+        <span style="background:var(--yellow)"></span>
+        <span style="background:var(--blue)"></span>
+        <span style="background:var(--paper); border:1px solid var(--paper)"></span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footwrap">
+    <span class="footnote">© 2026 Akhil Sukumaran — Palakkad, Kerala</span>
+    <span class="footnote">Composition after De Stijl, 2026</span>
+  </div>
+</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('[data-reveal]');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
